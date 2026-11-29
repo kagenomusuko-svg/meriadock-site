@@ -88,6 +88,8 @@ export default function Header() {
           >
             <img
               src="/ac_seal.png"
+              width={48}
+              height={48}
               alt="Sello del Centro Multidisciplinario Meriadock"
               className="h-12 w-12 rounded-full object-contain"
             />
