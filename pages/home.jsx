@@ -331,7 +331,14 @@ export default function Home() {
                   <article className="publication-card">
                     <div className="publication-cover-wrap">
                       <img
-                        src={item.coverUrl}
+                        src={item.coverUrl.startsWith("/publicaciones/")
+                          ? `/publicaciones/_next/image?url=${encodeURIComponent(item.coverUrl)}&w=640&q=75`
+                          : item.coverUrl}
+                        onError={({ currentTarget }) => {
+                          if (currentTarget.getAttribute("src") !== item.coverUrl) {
+                            currentTarget.src = item.coverUrl;
+                          }
+                        }}
                         alt={`Portada de ${item.title}: ${item.subtitle}`}
                         className={`publication-cover${
                           item.id === "reivindicacion-ontologica-del-ego-telar-de-las-moiras"
