@@ -1,6 +1,8 @@
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Link from "next/link";
+import Image from "next/image";
+import academiaBanner from "../Slider Academia.png";
 import { useEffect, useRef, useState } from "react";
 
 const publications = [
@@ -180,7 +182,33 @@ const publications = [
 
 ];
 
+const publicationsOrigin = "https://publicaciones-sepia.vercel.app";
+
+function PublicationCover({ item }) {
+  const [failed, setFailed] = useState(false);
+  const original = item.coverUrl;
+  const isPublicationAsset = original.startsWith("/publicaciones/libros/");
+  const source = !failed && isPublicationAsset
+    ? `${publicationsOrigin}${original}`
+    : original;
+
+  return (
+    <Image
+      src={source}
+      alt={`Portada de ${item.title}: ${item.subtitle}`}
+      className={`publication-cover${item.id === "reivindicacion-ontologica-del-ego-telar-de-las-moiras" ? " publication-cover-telar" : ""}`}
+      fill
+      sizes="(max-width: 768px) 210px, 238px"
+      quality={80}
+      loading="lazy"
+      unoptimized={failed}
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 export default function Home() {
+  const [bannerFailed, setBannerFailed] = useState(false);
   const publicationTrackRef = useRef(null);
   const [publicationScroll, setPublicationScroll] = useState({ canScrollLeft: false, canScrollRight: true });
 
@@ -226,10 +254,16 @@ export default function Home() {
       <main className="home-main">
         <section className="slider-principal" aria-label="Destacados">
           <Link href="/academia" className="home-slider-slide">
-            <img
-              src="https://raw.githubusercontent.com/kagenomusuko-svg/meriadock-site/main/Slider%20Academia.png"
+            <Image
+              src={academiaBanner}
               alt="Academia Meriadock"
               className="home-slider-image"
+              sizes="(max-width: 778px) calc(100vw - 32px), 746px"
+              quality={82}
+              priority
+              fetchPriority="high"
+              unoptimized={bannerFailed}
+              onError={() => setBannerFailed(true)}
             />
           </Link>
         </section>
@@ -330,16 +364,7 @@ export default function Home() {
                 >
                   <article className="publication-card">
                     <div className="publication-cover-wrap">
-                      <img
-                        src={item.coverUrl}
-                        alt={`Portada de ${item.title}: ${item.subtitle}`}
-                        className={`publication-cover${
-                          item.id === "reivindicacion-ontologica-del-ego-telar-de-las-moiras"
-                            ? " publication-cover-telar"
-                            : ""
-                        }`}
-                        loading="lazy"
-                      />
+                      <PublicationCover item={item} />
                     </div>
 
                     <div className="publication-card-content">

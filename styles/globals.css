@@ -338,6 +338,7 @@ h1, h2, h3, [id] {
 }
 
 .publication-cover-wrap {
+  position: relative;
   width: 100%;
   aspect-ratio: 2 / 3;
   background: #f2f0eb;
@@ -353,7 +354,7 @@ h1, h2, h3, [id] {
 }
 
 .publication-cover-telar {
-  object-fit: fill;
+  object-fit: contain;
 }
 
 .publication-card-content {
@@ -363,7 +364,7 @@ h1, h2, h3, [id] {
 .publication-volume {
   display: block;
   margin-bottom: 5px;
-  color: #777777;
+  color: #666666;
   font-size: calc(11px * var(--meriadock-font-scale));
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -397,7 +398,7 @@ h1, h2, h3, [id] {
   flex-direction: column;
   gap: 2px;
   margin-bottom: 13px;
-  color: #888888;
+  color: #666666;
   font-size: calc(11.5px * var(--meriadock-font-scale));
   line-height: 1.35;
 }

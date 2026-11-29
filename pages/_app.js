@@ -8,7 +8,6 @@ export default function MyApp({ Component, pageProps }) {
       <Head>
         <title>Meriadock</title> {/* Aquí defines el nombre que aparece en la pestaña */}
         {/* Tipografía institucional */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
