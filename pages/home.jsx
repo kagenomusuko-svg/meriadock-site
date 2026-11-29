@@ -1,6 +1,7 @@
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const publications = [
@@ -180,6 +181,37 @@ const publications = [
 
 ];
 
+// Optimize carousel-sized images; keep the existing source as a fallback.
+const publicationOrigin = "https://publicaciones-sepia.vercel.app";
+
+function PublicationCover({ item, index }) {
+  const [failed, setFailed] = useState(false);
+  const className = `publication-cover${item.id === "reivindicacion-ontologica-del-ego-telar-de-las-moiras" ? " publication-cover-telar" : ""}`;
+  const alt = `Portada de ${item.title}: ${item.subtitle}`;
+  const loading = index < 3 ? "eager" : "lazy";
+  const source = item.coverUrl.startsWith("/publicaciones/")
+    ? publicationOrigin + item.coverUrl
+    : item.coverUrl;
+
+  if (failed) {
+    return <img src={item.coverUrl} alt={alt} className={className} loading={loading} />;
+  }
+
+  return (
+    <Image
+      src={source}
+      alt={alt}
+      className={className}
+      width={238}
+      height={357}
+      sizes="(max-width: 768px) 210px, 238px"
+      quality={85}
+      loading={loading}
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 export default function Home() {
   const publicationTrackRef = useRef(null);
   const [publicationScroll, setPublicationScroll] = useState({ canScrollLeft: false, canScrollRight: true });
@@ -190,10 +222,13 @@ export default function Home() {
 
     const updateControls = () => {
       const maxScrollLeft = track.scrollWidth - track.clientWidth;
-      setPublicationScroll({
-        canScrollLeft: track.scrollLeft > 1,
-        canScrollRight: maxScrollLeft - track.scrollLeft > 1,
-      });
+      const canScrollLeft = track.scrollLeft > 1;
+      const canScrollRight = maxScrollLeft - track.scrollLeft > 1;
+      setPublicationScroll((previous) =>
+        previous.canScrollLeft === canScrollLeft && previous.canScrollRight === canScrollRight
+          ? previous
+          : { canScrollLeft, canScrollRight }
+      );
     };
 
     updateControls();
@@ -321,25 +356,17 @@ export default function Home() {
               tabIndex={0}
               aria-label="Carrusel de publicaciones"
             >
-              {publications.map((item) => (
+              {publications.map((item, index) => (
                 <Link
                   key={item.id}
                   href={item.readerUrl}
+                  prefetch={false}
                   className="publication-card-link"
                   aria-label={`Leer ${item.title}: ${item.subtitle}`}
                 >
                   <article className="publication-card">
                     <div className="publication-cover-wrap">
-                      <img
-                        src={item.coverUrl}
-                        alt={`Portada de ${item.title}: ${item.subtitle}`}
-                        className={`publication-cover${
-                          item.id === "reivindicacion-ontologica-del-ego-telar-de-las-moiras"
-                            ? " publication-cover-telar"
-                            : ""
-                        }`}
-                        loading="lazy"
-                      />
+                      <PublicationCover item={item} index={index} />
                     </div>
 
                     <div className="publication-card-content">

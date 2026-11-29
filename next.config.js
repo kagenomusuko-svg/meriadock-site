@@ -7,7 +7,14 @@ const aqorathOrigin = (
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ["images.unsplash.com", "cdn.sanity.io"]
+    domains: ["images.unsplash.com", "cdn.sanity.io"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "publicaciones-sepia.vercel.app",
+        pathname: "/publicaciones/libros/**",
+      },
+    ]
   },
   async redirects() {
     return [
