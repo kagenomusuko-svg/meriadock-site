@@ -363,7 +363,11 @@ export default function Home() {
                   aria-label={`Leer ${item.title}: ${item.subtitle}`}
                 >
                   <article className="publication-card">
-                    <div className="publication-cover-wrap">
+                    <div className={`publication-cover-wrap${
+                      item.id === "reivindicacion-ontologica-del-ego-telar-de-las-moiras"
+                        ? " publication-cover-wrap-telar"
+                        : ""
+                    }`}>
                       <PublicationCover item={item} />
                     </div>
 
