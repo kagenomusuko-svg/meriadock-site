@@ -102,7 +102,8 @@ h1, h2, h3, [id] {
 .hero-asociacion {
   display: flex;
   align-items: center;
-  min-height: clamp(440px, 50vw, 620px);
+  /* altura común a los tres heros (Asociación, Editorial e Instituto): 540px en teléfono */
+  min-height: clamp(440px, 40vw, 620px);
   margin-bottom: 56px;
   background: var(--meriadock-bg);
   color: var(--meriadock-silver);
@@ -120,7 +121,7 @@ h1, h2, h3, [id] {
 
 .hero-sello {
   flex-shrink: 0;
-  width: clamp(200px, 25vw, 290px);
+  width: clamp(200px, 22vw, 290px);
   height: auto;
   border-radius: 50%;
 }
@@ -323,7 +324,7 @@ h1, h2, h3, [id] {
   }
 
   .hero-asociacion {
-    min-height: 0;
+    min-height: 540px;
     margin-bottom: 40px;
   }
 
