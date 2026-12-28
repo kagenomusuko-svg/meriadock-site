@@ -14,6 +14,16 @@ const LAMINAS = [
     logoAncho: 1604,
     logoAlto: 604,
   },
+  {
+    href: "/publicaciones",
+    nombre: "Editorial Meriadock",
+    foto: "/hero/editorial.webp",
+    encuadre: "50% 82%",
+    encuadreMovil: "100% 0%",
+    logo: "/editorial-logo-plateado.svg",
+    logoAncho: 1180,
+    logoAlto: 332,
+  },
 ];
 
 const SEGUNDOS = 7;
