@@ -15,10 +15,10 @@ export default function MyApp({ Component, pageProps }) {
           href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap"
         />
         {/* Configuración del favicon */}
-        {/* Favicons modernos en formato PNG */}
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        {/* Respaldo para navegadores antiguos con favicon.ico */}
-        <link rel="icon" href="/favicon.ico" />
+        {/* El mismo en todo el ecosistema; ?v=2 evita que se quede guardado el anterior */}
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+        {/* Respaldo para navegadores sin soporte de SVG */}
+        <link rel="alternate icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
       </Head>
       {/* Renderizamos el resto de la página */}
       <Component {...pageProps} />
