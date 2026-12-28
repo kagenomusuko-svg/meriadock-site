@@ -35,6 +35,14 @@ const nextConfig = {
       },
 
       {
+        source: '/instituto-politecnico-meriadock',
+        destination: 'https://meriadock-academy-six.vercel.app/instituto-politecnico-meriadock',
+      },
+      {
+        source: '/instituto-politecnico-meriadock/:path*',
+        destination: 'https://meriadock-academy-six.vercel.app/instituto-politecnico-meriadock/:path*',
+      },
+      {
         source: '/academia',
         destination: 'https://meriadock-academy-six.vercel.app/academia',
       },
