@@ -2,11 +2,11 @@ import AxisPage from "../../components/AxisPage";
 
 const programs = [
   {
-    title: "Academia Meriadock",
+    title: "Instituto Politécnico Meriadock",
     subtitle: "Plataforma permanente de formación",
     paragraphs: [
-      "Academia Meriadock es el programa permanente mediante el cual la Asociación organiza su oferta de educación y formación en línea. La plataforma reúne contenidos académicos, sesiones, recursos de estudio, actividades, evaluaciones, seguimiento de progreso y mecanismos de acreditación.",
-      "Los programas se estructuran como recorridos formativos completos y pueden ampliarse conforme se desarrollen nuevas propuestas académicas. La Academia funciona como un sistema propio dentro del ecosistema digital de Meriadock, por lo que cada estudiante puede acceder desde allí a los diplomados disponibles y a su progreso individual.",
+      "El Instituto Politécnico Meriadock es el programa permanente mediante el cual la Asociación organiza su oferta de educación y formación en línea. La plataforma reúne contenidos académicos, sesiones, recursos de estudio, actividades, evaluaciones, seguimiento de progreso y mecanismos de acreditación.",
+      "Los programas se estructuran como recorridos formativos completos y pueden ampliarse conforme se desarrollen nuevas propuestas académicas. El Instituto funciona como un sistema propio dentro del ecosistema digital de Meriadock, por lo que cada estudiante puede acceder desde allí a los diplomados disponibles y a su progreso individual.",
     ],
     itemsLabel: "Diplomados disponibles",
     items: [
@@ -27,7 +27,7 @@ const programs = [
       },
     ],
     href: "/instituto-politecnico-meriadock",
-    action: "Ir a Academia Meriadock",
+    action: "Ir al Instituto Politécnico Meriadock",
   },
 ];
 

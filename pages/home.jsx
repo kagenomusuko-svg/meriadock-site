@@ -277,7 +277,7 @@ export default function Home() {
                     <Link href="/ejes/educacion-formacion">Educación y formación</Link>
                   </strong>
                   <p>
-                    Organizamos trayectos formativos estructurados mediante Academia Meriadock, con
+                    Organizamos trayectos formativos estructurados mediante el Instituto Politécnico Meriadock, con
                     contenidos, actividades, evaluación y acreditación, además de futuras propuestas y
                     colaboraciones académicas.
                   </p>

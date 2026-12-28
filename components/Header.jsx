@@ -209,7 +209,7 @@ export default function Header() {
               </li>
 
               <li>
-                <Link href="/instituto-politecnico-meriadock">Academia</Link>
+                <Link href="/instituto-politecnico-meriadock">Instituto</Link>
               </li>
 
               <li
@@ -388,7 +388,7 @@ function MobileMenu() {
                   className={navItemClass("/instituto-politecnico-meriadock")}
                   onClick={() => setOpen(false)}
                 >
-                  Academia
+                  Instituto
                 </Link>
               </li>
 
