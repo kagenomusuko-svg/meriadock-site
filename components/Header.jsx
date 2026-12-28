@@ -262,6 +262,9 @@ export default function Header() {
               </li>
 
               <li>
+                <Link href="/publicaciones">Editorial</Link>
+              </li>
+              <li>
                 <Link href="/dialogos-eleatas">Diálogos eleatas</Link>
               </li>
               <li>
@@ -415,6 +418,16 @@ function MobileMenu() {
                     </li>
                   </ul>
                 </details>
+              </li>
+
+              <li className="border-b border-[#E5E7EB]">
+                <Link
+                  href="/publicaciones"
+                  className={navItemClass("/publicaciones")}
+                  onClick={() => setOpen(false)}
+                >
+                  Editorial
+                </Link>
               </li>
 
               <li className="border-b border-[#E5E7EB]">
