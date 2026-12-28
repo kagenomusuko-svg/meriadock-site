@@ -17,7 +17,7 @@ const LAMINAS = [
   {
     href: "/publicaciones",
     nombre: "Editorial Meriadock",
-    foto: "/hero/editorial.webp",
+    foto: "/hero/editorial-2.webp",
     encuadre: "50% 82%",
     encuadreMovil: "100% 0%",
     logo: "/editorial-logo-plateado.svg",
