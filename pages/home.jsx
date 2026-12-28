@@ -290,7 +290,11 @@ export default function Home() {
         <div className="divider"></div>
 
         <section className="publications-section">
-          <h2 className="section-title">Publicaciones</h2>
+          <h2 className="editorial-title">
+            <Link href="/publicaciones">
+              <img src="/editorial-logo-verde.svg" alt="Editorial Meriadock" />
+            </Link>
+          </h2>
 
           <div className="carousel-container publication-carousel-container">
             <button

@@ -235,6 +235,27 @@ h1, h2, h3, [id] {
   margin: 40px 0;
 }
 
+.editorial-title {
+  margin: 0;
+}
+
+.editorial-title a {
+  display: inline-block;
+  border-radius: 4px;
+}
+
+.editorial-title a:focus-visible {
+  outline: 2px solid #1E4C45;
+  outline-offset: 4px;
+}
+
+.editorial-title img {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+}
+
 .publication-carousel-container {
   --publication-control-size: 44px;
 }
