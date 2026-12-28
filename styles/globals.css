@@ -94,71 +94,115 @@ h1, h2, h3, [id] {
   padding: 0 24px;
 }
 
-/* 1. HERO DE LA ASOCIACIÓN: verde de lado a lado, unido al encabezado */
+/* 1. HERO: carrusel de lado a lado, unido al encabezado */
 .home-portada {
   padding-top: 0;
 }
 
-.hero-asociacion {
-  display: flex;
-  align-items: center;
-  /* altura común a los tres heros (Asociación, Editorial e Instituto): 540px en teléfono */
-  min-height: clamp(440px, 40vw, 620px);
+.hero-carrusel {
+  position: relative;
   margin-bottom: 56px;
   background: var(--meriadock-bg);
-  color: var(--meriadock-silver);
 }
 
-.hero-contenido {
+.hero-pista {
   display: flex;
-  align-items: center;
-  gap: clamp(32px, 5vw, 64px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.hero-pista::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-lamina {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  /* altura común a los tres heros (Asociación, Editorial e Instituto): 540px en teléfono */
+  height: clamp(440px, 40vw, 620px);
+  overflow: hidden;
+}
+
+.hero-lamina:focus-visible {
+  outline: 3px solid var(--meriadock-silver);
+  outline-offset: -6px;
+}
+
+.hero-foto {
   width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 48px 24px;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--encuadre);
 }
 
-.hero-sello {
-  flex-shrink: 0;
-  width: clamp(200px, 22vw, 290px);
-  height: auto;
-  border-radius: 50%;
+.hero-cuadro {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  padding: 24px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-left: 0;
+  border-radius: 0 28px 28px 0;
+  background: rgba(30, 76, 69, 0.7);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
 }
 
-.hero-nombre {
-  margin: 0;
-  line-height: 1.1;
-}
-
-.hero-nombre span {
+.hero-cuadro img {
   display: block;
+  width: clamp(240px, 28vw, 420px);
+  height: auto;
 }
 
-.hero-nombre-centro {
-  font-size: clamp(26px, 3.5vw, 42px);
-  font-weight: 500;
+.hero-flecha {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--meriadock-bg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
 }
 
-.hero-nombre-meriadock {
-  font-size: clamp(40px, 6.4vw, 76px);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.hero-flecha-atras {
+  left: 16px;
 }
 
-.hero-nombre-ac {
-  margin-top: 6px;
-  font-size: clamp(19px, 2.2vw, 26px);
-  font-weight: 400;
+.hero-flecha-adelante {
+  right: 16px;
 }
 
-.hero-lema {
-  max-width: 30em;
-  margin: 28px 0 0;
-  font-size: clamp(18px, 1.8vw, 21px);
-  font-style: italic;
-  line-height: 1.5;
+.hero-puntos {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  display: flex;
+  transform: translateX(-50%);
+}
+
+.hero-puntos button {
+  padding: 10px 6px;
+}
+
+.hero-puntos button::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.45);
+}
+
+.hero-puntos button[aria-current="true"]::before {
+  background: #ffffff;
+  outline: 2px solid var(--meriadock-bg);
 }
 
 /* DIVISOR */
@@ -323,20 +367,31 @@ h1, h2, h3, [id] {
     font-size: calc(18px * var(--meriadock-font-scale));
   }
 
-  .hero-asociacion {
-    min-height: 540px;
+  .hero-carrusel {
     margin-bottom: 40px;
   }
 
-  .hero-contenido {
-    flex-direction: column;
-    gap: 28px;
-    padding: 40px 16px 48px;
-    text-align: center;
+  .hero-lamina {
+    height: 540px;
   }
 
-  .hero-lema {
-    margin-inline: auto;
+  .hero-foto {
+    height: 396px;
+    object-position: var(--encuadre-movil);
+  }
+
+  .hero-cuadro {
+    right: 24px;
+    bottom: 32px;
+    padding: 20px 24px;
+  }
+
+  .hero-cuadro img {
+    width: 100%;
+  }
+
+  .hero-flecha {
+    display: none;
   }
 
   .divider {

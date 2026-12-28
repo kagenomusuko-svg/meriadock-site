@@ -1,5 +1,6 @@
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import HeroCarrusel from "../components/HeroCarrusel";
 import Link from "next/link";
 
 export default function Home() {
@@ -8,28 +9,8 @@ export default function Home() {
       <Header />
 
       <main className="home-portada">
-        <section className="hero-asociacion">
-          <div className="hero-contenido">
-            <img
-              src="/ac_seal.png"
-              alt=""
-              className="hero-sello"
-              width="648"
-              height="648"
-              fetchpriority="high"
-            />
-            <div>
-              <h1 className="hero-nombre">
-                <span className="hero-nombre-centro">Centro Multidisciplinario</span>{" "}
-                <span className="hero-nombre-meriadock">Meriadock</span>{" "}
-                <span className="hero-nombre-ac">Formación y Asesoría A.C.</span>
-              </h1>
-              <p className="hero-lema">
-                «La fuerza interior nos impulsa, un pequeño apoyo de los demás nos bendice»
-              </p>
-            </div>
-          </div>
-        </section>
+        <h1 className="sr-only">Centro Multidisciplinario Meriadock, Formación y Asesoría A.C.</h1>
+        <HeroCarrusel />
 
         <div className="home-main">
           <section className="about-section">
