@@ -225,7 +225,7 @@ export default function Home() {
 
       <main className="home-main">
         <section className="slider-principal" aria-label="Destacados">
-          <Link href="/academia" className="home-slider-slide">
+          <Link href="/instituto-politecnico-meriadock" className="home-slider-slide">
             <img
               src="https://raw.githubusercontent.com/kagenomusuko-svg/meriadock-site/main/Slider%20Academia.png"
               alt="Academia Meriadock"

@@ -11,6 +11,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Dirección anterior del Instituto. No quitar: la usan los certificados
+      // ya emitidos y los correos de recuperación de contraseña.
+      { source: '/academia', destination: '/instituto-politecnico-meriadock', permanent: false },
+      { source: '/academia/:path*', destination: '/instituto-politecnico-meriadock/:path*', permanent: false },
       {
         source: '/aviso-privacidad',
         destination: 'https://drive.google.com/file/d/1mKxdXj106k60bkj-gdV2Z853xdLtCjj1/view?usp=sharing',
@@ -43,20 +47,12 @@ const nextConfig = {
         destination: 'https://meriadock-academy-six.vercel.app/instituto-politecnico-meriadock/:path*',
       },
       {
-        source: '/academia',
-        destination: 'https://meriadock-academy-six.vercel.app/academia',
-      },
-      {
         source: '/revisor',
         destination: 'https://dialogos-eleatas.vercel.app/dialogos-eleatas/revisor',
       },
       {
         source: '/revisor/:path*',
         destination: 'https://dialogos-eleatas.vercel.app/dialogos-eleatas/revisor/:path*',
-      },
-      {
-        source: '/academia/:path*',
-        destination: 'https://meriadock-academy-six.vercel.app/academia/:path*',
       },
       {
         source: '/dialogos-eleatas',

@@ -26,7 +26,7 @@ const programs = [
           "Programa que aborda la identidad como problema de constitución y conflicto, atendiendo a sus mediaciones, formas de reconocimiento y tensiones internas desde una perspectiva conceptual.",
       },
     ],
-    href: "/academia",
+    href: "/instituto-politecnico-meriadock",
     action: "Ir a Academia Meriadock",
   },
 ];
