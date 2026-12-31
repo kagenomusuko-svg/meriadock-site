@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 const LAMINAS = [
   {
     nombre: "¡Felices fiestas! Te desea el equipo de Meriadock",
+    hasta: "2027-01-07T00:00:00-06:00", // se retira sola después del Día de Reyes
     foto: "/hero/fiestas-ancha.webp",
     versiones: [
       { media: "(max-width: 768px)", src: "/hero/fiestas-telefono.webp" },
@@ -39,6 +40,10 @@ const LAMINAS = [
   },
 ];
 
+/** Las que tienen fecha `hasta` dejan de mostrarse en ese momento. */
+export const laminasVigentes = (ahora) =>
+  LAMINAS.filter(({ hasta }) => !hasta || ahora < Date.parse(hasta));
+
 const SEGUNDOS = 6;
 
 function Flecha({ hacia }) {
@@ -49,7 +54,7 @@ function Flecha({ hacia }) {
   );
 }
 
-export default function HeroCarrusel({ laminas = LAMINAS }) {
+export default function HeroCarrusel({ laminas }) {
   const pista = useRef(null);
   const [actual, setActual] = useState(0);
   const [enPausa, setEnPausa] = useState(false);

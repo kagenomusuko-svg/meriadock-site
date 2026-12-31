@@ -1,16 +1,21 @@
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import HeroCarrusel from "../components/HeroCarrusel";
+import HeroCarrusel, { laminasVigentes } from "../components/HeroCarrusel";
 import Link from "next/link";
 
-export default function Home() {
+/* La portada se renueva cada 10 minutos para retirar a tiempo las láminas con fecha. */
+export async function getStaticProps() {
+  return { props: { laminas: laminasVigentes(Date.now()) }, revalidate: 600 };
+}
+
+export default function Home({ laminas }) {
   return (
     <>
       <Header />
 
       <main className="home-portada">
         <h1 className="sr-only">Centro Multidisciplinario Meriadock, Formación y Asesoría A.C.</h1>
-        <HeroCarrusel />
+        <HeroCarrusel laminas={laminas} />
 
         <div className="home-main">
           <section className="about-section">
